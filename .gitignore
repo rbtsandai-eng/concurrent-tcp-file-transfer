@@ -1,0 +1,62 @@
+# --- Build artifacts ---------------------------------------------------------
+bin/
+build/
+*.o
+*.a
+*.so
+*.exe
+
+# --- Runtime / test output ---------------------------------------------------
+downloads/
+test_runtime/
+*.log
+!docs/*.log                # κρατάμε log αρχεία μέσα στο docs/ αν υπάρχουν
+
+# --- Report / submission assets kept local for this code-only repository -----
+docs/
+screenshots/
+tools/
+report.tex
+TCP File Transfer Server.pdf
+bannertitle.docx
+logo_aegean.jpg
+logo_essex.png
+
+# --- LaTeX auxiliary files ---------------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+
+# --- macOS / IDE -------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Misc --------------------------------------------------------------------
+core
+*.core
+project.bundle
+PUSH_INSTRUCTIONS.md
+
+# --- Duplicated/extracted banner assets (unique copies kept as logo_*.{jpg,png}) ---
+banner_logos.jpg
+banner_logos.png
+cover_preview.png
+
+# --- Generated sample binaries ----------------------------------------------
+server_files/big.bin

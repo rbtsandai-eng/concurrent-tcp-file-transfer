@@ -1,0 +1,2 @@
+Hello from the TCP file transfer server.
+This file is used for a normal transfer test.
