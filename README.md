@@ -1,20 +1,11 @@
 # Concurrent TCP File Transfer Server in C
 
-> **Module:** Operating Systems and Network Programming (AG304)
-> **Student ID:** 100-23293
-> **Lecturer:** ΚΑΡΑΓΙΑΝΝΑΚΗΣ ΔΗΜΗΤΡΙΟΣ
-> **Submission:** May 2026
-
 A synchronous, concurrent TCP file transfer application written in C, built for
 an Operating Systems and Network Programming assignment. The server uses one
 POSIX thread (`pthread`) per accepted connection, serves files from a default
 directory, supports multiple file requests over the same TCP connection,
 computes SHA-256 checksums, maintains a thread-safe log file, and supports
 **resumed transfers** from an arbitrary byte offset.
-
-The full written report is in [`TCP File Transfer Server.pdf`](TCP File Transfer Server.pdf) (LaTeX source:
-[`report.tex`](report.tex)). A Markdown mirror of the design document is in
-[`docs/REPORT.md`](docs/REPORT.md).
 
 ---
 
@@ -30,8 +21,7 @@ The full written report is in [`TCP File Transfer Server.pdf`](TCP File Transfer
 8. [Partial Transfer & Resume (Demo)](#partial-transfer--resume-demo)
 9. [Logging](#logging)
 10. [Automated Tests](#automated-tests)
-11. [Screenshots](#screenshots)
-12. [Report](#report)
+11. [License](#license)
 
 ---
 
@@ -55,11 +45,6 @@ The full written report is in [`TCP File Transfer Server.pdf`](TCP File Transfer
 .
 ├── Makefile                  # build rules; targets: all, test, clean
 ├── README.md                 # this file
-├── report.tex                          # LaTeX source of the report (XeLaTeX)
-├── TCP File Transfer Server.pdf        # compiled report (deliverable)
-├── logo_aegean.jpg           # used by report.tex title page
-├── logo_essex.png            # used by report.tex title page
-├── bannertitle.docx          # original Word cover sheet (reference)
 │
 ├── include/
 │   ├── common.h              # shared helpers + constants
@@ -71,13 +56,7 @@ The full written report is in [`TCP File Transfer Server.pdf`](TCP File Transfer
 │   └── sha256.c              # self-contained SHA-256 (no OpenSSL dependency)
 ├── tests/
 │   └── run_tests.sh          # automated end-to-end tests (bash)
-├── server_files/             # sample files served by the server
-├── screenshots/              # 10 execution screenshots used in the report
-├── docs/
-│   ├── REPORT.md             # Markdown mirror of the design document
-│   ├── TEST_CASES.md         # test-case table
-│   └── DEMO_SCRIPT.md        # step-by-step demo sequence
-└── server.log                # sample log produced by a run
+└── server_files/             # sample files served by the server
 ```
 
 ---
@@ -247,45 +226,6 @@ The script `tests/run_tests.sh` covers:
 6. Log content verification (`grep` for expected entries)
 
 Expected final line: `All tests passed.`
-
-See [`docs/TEST_CASES.md`](docs/TEST_CASES.md) for the full T1–T10 table.
-
----
-
-## Screenshots
-
-The folder [`screenshots/`](screenshots/) holds 10 numbered screenshots:
-
-| # | File | What it shows |
-|---|------|---------------|
-| 01 | `01_compile.png`                       | `make` builds the project cleanly |
-| 02 | `02_server_running.png`                | Server listening on port 9090 |
-| 03 | `03_single_file_transfer.png`          | Single file transfer + `checksum OK` |
-| 04 | `04_multiple_files_same_connection.png`| Multiple files over one TCP connection |
-| 05 | `05_concurrent_clients.png`            | Two concurrent clients |
-| 06 | `06_invalid_request.png`               | Server returns `ERR NOT_FOUND` |
-| 07 | `07_interrupted_transfer.png`          | Transfer interrupted with `--limit-bytes` |
-| 08 | `08_resume_transfer.png`               | Resume from offset + final SHA-256 OK |
-| 09 | `09_server_log.png`                    | Contents of `server.log` |
-| 10 | `10_automated_tests.png`               | `make test` → `All tests passed.` |
-
----
-
-## Report
-
-The deliverable report is [`TCP File Transfer Server.pdf`](TCP File Transfer Server.pdf). It is produced from
-`report.tex` with **XeLaTeX** (needed for Greek text and embedded screenshots).
-
-To rebuild:
-
-```bash
-xelatex report.tex
-xelatex report.tex   # second pass for the table of contents
-# produces report.pdf — the repo ships a renamed copy as "TCP File Transfer Server.pdf"
-```
-
-A Markdown version of the design document is mirrored at
-[`docs/REPORT.md`](docs/REPORT.md) for easy in-browser reading.
 
 ---
 
